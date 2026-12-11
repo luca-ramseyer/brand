@@ -5,7 +5,7 @@ Outputs:
   tokens/tokens.css   CSS custom properties, light + dark (used by the HTML guide and any plain CSS project)
   tokens/theme.css    Tailwind v4 @theme block + dark overrides (drop-in for Tailwind projects)
 Patches in place:
-  style-guide.html    the :root{...} block + an embedded <script id="brand-tokens"> JSON
+  style-guide.html    an embedded <script id="brand-tokens"> JSON
 
 Run:  python3 build_tokens.py
 """
@@ -33,6 +33,7 @@ def css_vars():
         L.append((f"--weight-{k}", str(v)))
     for i, px in enumerate(T["space"], start=1):
         L.append((f"--s{i}", f"{px}px"))
+    L.append(("--radius", "var(--radius-ui)"))
     L.append(("--radius-ui", T["radius"]["ui"]))
     L.append(("--radius-card", T["radius"]["card"]))
     L.append(("--radius-panel", T["radius"]["panel"]))
@@ -45,6 +46,7 @@ def css_vars():
     L.append(("--ease-out", T["motion"]["easeOut"]))
     L.append(("--press-scale", T["motion"]["pressScale"]))
     L.append(("--maxw", T["layout"]["maxWidth"]))
+    L.append(("--gutter", "max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))"))
     return L
 
 def clay_vars(theme):
@@ -61,7 +63,7 @@ def dark_vars(prefix="--"):
     return L
 
 def dark_block(prefix="--"):
-    lines = ["@media (prefers-color-scheme: dark) {", "  :root {"]
+    lines = ["@media screen and (prefers-color-scheme: dark) {", "  :root {"]
     lines += [f"    {n}: {v};" for n, v in dark_vars(prefix)]
     lines += ["  }", "}"]
     return lines
@@ -71,7 +73,7 @@ def write_tokens_css():
     for name, val in css_vars():
         lines.append(f"  {name}: {val};")
     lines.append("}")
-    lines.append("/* Dark theme: drop this block if a surface must stay light (print, the style guide). */")
+    lines.append("/* Dark theme: drop this block if a surface must stay light (print, fixed light exports). */")
     lines += dark_block()
     os.makedirs(os.path.join(ROOT, "tokens"), exist_ok=True)
     open(os.path.join(ROOT, "tokens", "tokens.css"), "w").write("\n".join(lines) + "\n")
@@ -82,7 +84,7 @@ def write_theme_css():
              "@theme {"]
     for k, v in T["color"].items():
         lines.append(f"  --color-{k}: {v['hex']};")
-    lines.append(f"  --font-wordmark: {T['font']['serif']};")
+    lines.append(f"  --font-wordmark: {T['font']['sans']};")
     lines.append(f"  --font-sans: {T['font']['sans']};")
     lines.append(f"  --font-mono: {T['font']['mono']};")
     for i, hexv in enumerate(T["chart"]["light"], start=1):
@@ -108,17 +110,7 @@ def patch_html():
         return
     html = open(path).read()
 
-    # 1) regenerate :root{...}
-    root = ["  :root{",
-            "    /* TOKENS:START — generated from tokens.json by build_tokens.py. Do not edit by hand. */"]
-    for name, val in css_vars():
-        root.append(f"    {name}:{val};")
-    root.append("    /* TOKENS:END */")
-    root.append("  }")
-    root_block = "\n".join(root)
-    html = re.sub(r":root\{.*?\}", root_block.strip(), html, count=1, flags=re.S)
-
-    # 2) embed machine-readable JSON for agents that fetch the page
+    # The guide links tokens.css so it uses the same dark mode as consumers.
     payload = json.dumps(T, ensure_ascii=False, separators=(",", ":"))
     script = f'<script type="application/json" id="brand-tokens">{payload}</script>'
     if 'id="brand-tokens"' in html:
@@ -129,6 +121,8 @@ def patch_html():
     open(path, "w").write(html)
 
 if __name__ == "__main__":
+    assert set(T["color"]) == {k for k in T["dark"] if not k.startswith("$")}
+    assert len(T["chart"]["light"]) == len(T["chart"]["dark"])
     write_tokens_css()
     write_theme_css()
     patch_html()

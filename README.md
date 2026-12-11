@@ -1,63 +1,23 @@
-# Luca Ramseyer — Brand
+# Luca Ramseyer brand · 3.1
 
-The visual identity for the Luca Ramseyer / lram.ch personal brand: systems, cybersecurity, software. Quiet, precise, Swiss restraint, in soft clay (v3.0): surfaces rise and press like clay, lit from the top left.
+[Illustrated guide](style-guide.html) · [Written guide](style-guide.md) · [Agent rules](AGENTS.md)
 
-- **Humans:** open [`style-guide.html`](style-guide.html) in a browser for the full guide — colour, type, logo, components, email, social, voice.
-- **AI / coding agents:** read [`AGENTS.md`](AGENTS.md) and import the tokens. See below.
+The lram.ch identity pairs Schibsted Grotesk with the LR monogram, a flat Swiss cross and hand-drawn views of the Alps and the Aare. The landscape follows the system theme. The guide needs no build to view.
 
-## What's here
+## Use the brand
 
-```
-tokens.json          Single source of truth (colour, dark mode, charts, type, spacing, motion…)
-build_tokens.py      Regenerates the files below from tokens.json (no dependencies)
-tokens/
-  tokens.css         CSS custom properties, light + dark — plain CSS / vanilla projects
-  theme.css          Tailwind v4 @theme — drop into Tailwind projects
-AGENTS.md            Short, high-signal rules for coding agents
-style-guide.html     Beautiful human guide (also embeds the tokens as JSON)
-style-guide.md       Markdown mirror of the guide (AI- and human-friendly)
-llms.txt             Pointer file for LLMs/agents that fetch the site
-assets/              Logos, marks, favicons, social banners
-fonts/               OFL licence files (+ self-hosted webfonts if you add them)
-```
+Serve the directory with `python3 -m http.server 4174 --bind 127.0.0.1` and open http://127.0.0.1:4174/style-guide.html. Serve SVG sprites from the same origin.
 
-## Use it in a project
-
-**Plain CSS**
 ```html
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="tokens/tokens.css">
-<!-- then: color: var(--ink); font-family: var(--serif); padding: var(--s4); -->
+<link rel="stylesheet" href="base.css">
 ```
 
-**Tailwind v4**
-```css
-@import "tailwindcss";
-@import "./theme.css";
-/* utilities: bg-paper text-ink font-sans text-h2 p-4 (font-wordmark for the wordmark) */
-```
+Tailwind v4 projects can import `tokens/theme.css` after Tailwind. The base sheet is optional for projects with their own components. Preserve `assets/` paths and keep the matching [OFL notices](fonts/README.md) with distributed fonts.
 
-**With a coding agent (Claude Code, Cursor, Codex, …)**
-- Drop `AGENTS.md` + `tokens/` into the project (or add this repo as a git submodule), or
-- Add one line to the project's `AGENTS.md`:
-  `Brand: follow https://raw.githubusercontent.com/luca-ramseyer/brand/main/AGENTS.md — use tokens/tokens.css, never invent colours or fonts.`
-- For Claude Code specifically: keep `CLAUDE.md` thin (Claude-only config) and let `AGENTS.md` carry the shared brand rules.
+## Update the system
 
-## Editing
+Edit `tokens.json` and run `python3 build_tokens.py`. It regenerates plain and Tailwind CSS and the JSON embedded in the HTML guide. The guide links directly to the same CSS as the portfolio. Check the reference tables and the fills in standalone SVGs when changing colours.
 
-`tokens.json` is the only file you hand-edit for design values. Then:
-
-```bash
-python3 build_tokens.py
-```
-
-This regenerates `tokens/tokens.css`, `tokens/theme.css`, and the `:root` block + embedded JSON inside `style-guide.html`, so the human page and the machine files never drift.
-
-## Hosting
-
-- Push this repo to GitHub (public) — it becomes the canonical, fetchable source.
-- Serve `style-guide.html` via Cloudflare Pages or GitHub Pages at e.g. `brand.lram.ch`.
-- Keep `llms.txt` at the site root so browsing agents can discover the guide.
-
-## Licensing
-
-Both typefaces are under the **SIL Open Font License 1.1** — free for personal and commercial use, including embedding. Licence files are in `fonts/`. You only need to ship an `OFL-*.txt` when you redistribute the font *files* (self-hosting webfonts or bundling into an app) — not for Google Fonts CDN use or document exports (PDF, PNG, SVG, the card). See `fonts/README.md`. Colours, layout, the wordmark, the mark, and the code are original to this brand and free to use and modify.
+Copy the generated CSS, base styles, local fonts, licences and required artwork into the portfolio and Pages. Both use checked-in files. The Pages component sheet at `public/brand.css` also supports older published documents. Its old shadow variables resolve to transparent shadows, preserving existing compound declarations.

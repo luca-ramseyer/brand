@@ -1,137 +1,82 @@
-# Luca Ramseyer — Brand Guidelines (v3.0, soft clay)
+# Luca Ramseyer brand guide · 3.1
 
-Systems · Cybersecurity · Software. A quiet, precise identity built on Swiss restraint: generous whitespace, a clean modern grotesk, a refined serif wordmark, one calm accent, and surfaces made of soft clay lit from the top left. When in doubt, remove something.
+The first screen should answer three questions. Who is Luca, what does he do, and where can I see the work? Start with his name, his work in detection engineering and a link to Raml KQL. Leave room for the lake.
 
-## 1. Wordmark & logo
+[Open the illustrated guide](style-guide.html) or [download the tokens](tokens.json).
 
-- Primary logo: the name in **Cormorant Garamond Medium**, all caps, letter-spacing `0.24em`, with the tagline beneath in **Schibsted Grotesk**.
-- Tracking is part of the identity — never tighten it.
-- Reversed lockup (paper text on ink) is allowed; the separator dots turn red.
-- Clear space: keep the cap-height of the "L" clear on all sides. Minimum width ~32 mm print / ~180 px screen.
-- Don't: tighten tracking, recolour the wordmark, stretch/distort, add shadows/effects, or place on busy backgrounds.
+## Name and marks
 
-## 2. The mark (Swiss cross)
+Use **Luca Ramseyer**, **lram.ch**, **luca@raml.ch** and the GitHub handle **luca-ramseyer**. Keep product spellings, including Raml KQL, CatKai Breeder and Lram Health. Keep kql.raml.ch as the KQL documentation address.
 
-A muted-red rounded square with the cross knocked out so the surface shows through. Use the wordmark wherever space allows; use the mark only where the wordmark won't read (favicons, avatars, app icons).
+- Set the full name in Schibsted Grotesk 600, natural case, −0.055em tracking. Keep one L cap height clear on every side. Use at 180px wide or more. A break between the names is fine.
+- Use [the LR monogram](assets/monogram.svg) at 44px wide or more. The raised cross is part of the drawing. Keep clear space equal to a quarter of the mark width.
+- At smaller sizes use [the flat cross](assets/favicon.svg), down to 16px. Centre the cross at 62% span and 21.5% arm thickness inside a square with 10% corner radius. Keep a quarter-width clear.
+- Preserve the proportions, contrast and orientation. Avoid outlines, embossing, shadows, rotation and busy backgrounds. Use the supplied dark rendering of the letters. Never rebuild the mark from a plus sign.
 
-- Cross geometry (fixed at any size): arm thickness 21.5% of the square, arm length 62%, corner radius 10%.
-- On cream → cross is paper colour. On white → white. On ink → matches the field.
-- Two finishes, one geometry. **Flat** for favicons, app icons, print, email and anything under 64px. **Clay** (red tile with `--sheen` + `--raise-3`, cross debossed with a soft inner shadow) as the one rich object on a page, 64px and up, once per view. The clay finish adds light, never shape.
+## Colour
 
-## 3. Colour
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| Paper | #FAFAF8 | #171B1E | Snow by day, Night after dark. Also text on ink and red |
+| Surface | #FFFFFF | #202629 | Fields and panels |
+| Well | #EBEDEB | #111518 | Code and secondary controls |
+| Ink | #191C1E | #FAFAF8 | Name, headings, primary controls |
+| Body | #353B3E | #DADFE1 | Prose |
+| Muted | #535B60 | #ADB7BB | Slate captions |
+| Stone | #747D80 | #899598 | Control outlines and chart marks |
+| Line | #D9DDDC | #394247 | Decorative separators |
+| Red | #C52432 | #FF858B | Swiss red, Alpine rose for dark UI. Focus and emphasis |
+| Red deep | #A21524 | #FFA8AD | Active links |
+| Good | #27604E | #97D7BC | Positive status with text |
+| Mist | #E4EFEB | #233542 | One diagram ground |
+| Pine | #163F45 | #ACE1C9 | Skills and diagram paths |
 
-| Token | Role | HEX | RGB | CMYK |
-|---|---|---|---|---|
-| paper | primary surface / paper | `#F4EFE4` | 244 239 228 | 4 6 11 0 |
-| surface | elevated panels / cards | `#FBF8F1` | 251 248 241 | 1 2 5 0 |
-| ink | wordmark / headings | `#211F1C` | 33 31 28 | 40 30 30 100* |
-| body | body text | `#423D37` | 66 61 55 | 0 0 0 82 |
-| muted (Stone Text) | captions / secondary text, 4.8:1 AA | `#6F685D` | 111 104 93 | 0 6 16 56 |
-| stone | non-text only: icons, disabled, charts (3.5:1) | `#857E72` | 133 126 114 | 0 5 14 48 |
-| red | accent (sparingly) | `#C0473A` | 192 71 58 | 0 65 72 22 |
-| red-deep | accent hover/pressed | `#A63B30` | 166 59 48 | 0 64 71 35 |
-| line | hairline rules inside cards | `#DAD2C4` | 218 210 196 | 0 4 10 15 |
-| well | pressed ground: inputs, tracks, wells | `#ECE5D8` | 236 229 216 | 5 8 14 0 |
-| good (Sage) | positive / success, sparingly | `#5B7A52` | 91 122 82 | 25 0 33 52 |
+Use the CSS variables. The screen theme follows the system, print uses the light set. Set the page theme colour to the matching paper. Chart series use chart-1 through chart-5. Start in ink, give the important series red and distinguish lines with direct labels or patterns.
 
-Usage balance: paper dominates (~70%), ink for type (~20%), muted small (~5%), red a thin seasoning (~3%).
-\* Ink prints as rich black **C40 M30 Y30 K100**. Official flag-red alternative for the mark: Pantone 485 (≈ `#D52B1E`). Body and Stone Text on paper clear WCAG AA; Stone (`#857E72`) is 3.5:1, so never use it for text.
+## Illustration and icons
 
-**Dark mode** (follows `prefers-color-scheme`, from the mono-dark wallpapers): paper `#1C1A18`, surface `#24221F`, ink `#F4EFE4`, body `#CFC8BB`, muted `#A39B8E`, red `#DB6B5D`, red-deep `#E58478`, line `#36332E`, good `#8FAE85`, well `#161412`. Dark clay is lit the same way: a faint warm highlight up-left, a deep shadow down-right. `tokens/tokens.css` switches automatically; never hardcode light-only colours.
+Draw flat, overlapping SVG shapes. Use a distant skyline, a middle layer with one detail that gives scale, and a broken waterline. Place the landscape beside the text, below it on phones. Keep the text selectable and clear of the image. Reserve the largest scene for the opening. End at the Aare. Admin screens need only the mark and functional icons.
 
-**Charts**, in series order: ink `#211F1C`, red `#C0473A`, stone `#857E72`, sage `#5B7A52`, sand `#C9BFAE` (dark: `#F4EFE4`, `#DB6B5D`, `#A39B8E`, `#8FAE85`, `#5A554D`). Ink carries the main series; red marks only the one value that matters. Hairline gridlines, Stone Text labels, direct labels over legends.
+| Time | Scene | Palette |
+| --- | --- | --- |
+| Dawn | [Alpine lake](assets/alps.svg) | Sun #FFC487, ice #99B6CB, rock #425F78, water #52AEAF, pine #163F45, train #D32933 |
+| Sunset | [Aare](assets/aare.svg) | Sun #FFB779, houses #FFF1D3, roofs #AD5543, water #46A9A6, pine #205764 |
+| Night | Both scenes | Moon #FFF2CB, rock #283C58, lake #275775, pine #0D2632, windows #FFCB7C, train #EE5553 |
 
-## 4. Typography
+These are illustration fills. Use the interface palette for legible text. Keep the same contours at night and switch the moon, windows and reflections through the SVG media query. The scenes are illustrations, not geographic records.
 
-- **Schibsted Grotesk** (400 / 500 / 600) does all the work: headlines, body, labels, buttons, data. Headlines medium 500, tracked `-0.02em` (display `-0.03em`), sentence case. Tabular figures only in aligned columns such as tables; prices and stats use default figures.
-- **Cormorant Garamond** Medium is the signature only: the wordmark and the LR monogram. Never headings or body.
-- Don't introduce a third family. Code may use the system monospace stack (`--mono`).
+- [Project illustrations](assets/projects.svg) use a diagram for the query and smaller silhouettes for tools and interests. Pair the [printer](assets/workshop.svg) and [sheet music](assets/piano.svg) with live text. The playable octave uses ivory #FFFAF0, ebony #173645, glacier lettering #425F78 and a gold #FFC487 press state. Keep sound off until a user plays a key.
+- [Line icons](assets/icons.svg) use a 24 × 24 viewBox with 1.75-unit strokes, round ends and round joins. Display at 20px using currentColor and leave 8px to the label. Use the icon class from base.css. Hide redundant art with an empty alt or aria-hidden. Label icon-only actions and describe diagrams in nearby text.
 
-Type scale (px): display 56 · h1 44 · h2 28 · h3 19 (600) · body 16 · small 13 · label 12.
-Line-height: body 1.6, headings 1.1. Labels/eyebrows: 12px, 500, uppercase, tracked `0.08em`; use sparingly. Buttons are sentence case, not uppercase.
+## Type and spacing
 
-Webfonts:
-```html
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-```
+| Role | Size | Weight | Leading |
+| --- | --- | --- | --- |
+| Name and display | 48–104px | 600 | 0.97 |
+| Page title | 32–48px | 600 | 1.12 |
+| Section | 26–32px | 600 | 1.12 |
+| Project | 22px | 600 | 1.12 |
+| Lead | 18–20px | 400 | 1.5 |
+| Body | 16px | 400 | 1.55 |
+| Label | 14px | 500 | 1.55 |
 
-## 5. Depth & clay
+Set Schibsted Grotesk throughout. Major story headings can reach 44px. Use −0.035em for headings. Keep small text untracked and use tabular figures for aligned dates. Use system monospace for code. Cormorant Garamond remains available for earlier Pages wordmarks.
 
-Everything is made of the same clay as the page. Light comes from the top left: raised surfaces catch a highlight up-left and cast a warm shadow down-right; pressed surfaces invert it. Use the tokens, never hand-written shadows.
+Start with a single column and 20px gutters that respect screen cutouts. Split the opening at 768px. Cap content at 1168px and prose at 64ch. Left-align paragraphs. Use a 4px grid with primary steps of 8, 16, 24, 32, 48, 64 and 96px. Keep 8–16px inside groups and 48–96px between sections. Controls use 8px corners, cards 12px and large panels 16px. Avoid repeated containers around ordinary lists.
 
-| Token | Use |
-|---|---|
-| `--raise-1` | controls, chips |
-| `--raise-2` | cards, panels |
-| `--raise-3` | one hero object per page (the clay mark) |
-| `--press` | inputs, wells, tracks, code, buttons while held (on `--well`) |
-| `--clay-body` | soft inner rim, paired with any raise on ivory |
-| `--sheen` | the same for ink and red fills |
+## Interaction and accessibility
 
-- Raised = `--surface` on `--paper`. Clay never adds a hue.
-- No clay inside clay: inside a card, use hairlines or a well.
-- Type, icons, logos, tables and charts stay flat. Never emboss the wordmark.
-- ≥24px between raised surfaces so shadows never touch.
-- Depth is never the only signal. With `prefers-contrast: more` or forced colours, shadows give way to 1px borders.
-- Email, print, favicons and social image files stay flat.
-- Radius: 14px controls, 24px cards, 32px panels, pills for chips and switches only. Nested radius = outer minus padding.
+- Use a real link for navigation and a button for actions. Make controls 48px high where possible, leave 8px between targets, and use a 16px minimum for input text.
+- Leave a 3px focus outline with a 4px offset. Use an inset contrasting outline on piano keys. Keep keyboard shortcuts scoped to the focused instrument. Let people skip navigation and zoom.
+- Require 4.5:1 for normal text and 3:1 for large text and essential non-text marks. Underline links in prose. Pair colour with shape or text. Check labels, error descriptions, narrow reflow, high contrast and both themes.
+- Use 160ms for colour, 100ms for press feedback and at most 240ms for requested reveals. Ease with cubic-bezier(0.2, 0, 0, 1). Keep initial render still. Honour reduced motion and avoid essential hover-only actions.
 
-## 6. Web components
+## Voice and applications
 
-- Buttons: 48px, 14px corners, sentence-case 15px medium labels. Primary = ink with sheen; secondary = ivory clay; accent = red with sheen (rare).
-- Cards and panels: ivory, 24px corners, `--clay-body` + `--raise-2`, no border.
-- Inputs: `--well` fill, `--press`, hairline border, 2px ink focus outline. Font size 16px so iOS does not zoom.
-- Segmented track (the signature): a pressed groove where the current item (`aria-current`) rises out. Primary nav and view switches.
-- Chips: pill, ivory, `--raise-1`. Switches: pressed track, raised knob, red when on.
-- Links: flat, ink with a hairline underline, red on hover.
-- Divider: hairline rules with a red middot — the recurring brand motif.
-- Press: on `:active` the shadow swaps to `--press` and the control scales to 0.98 (140ms). Touch targets at least 48×48px.
-- Hover changes colour only, inside `@media (hover: hover)`. Nothing lifts or grows. Nothing may be visible only on hover.
-- Motion: transitions name their properties (`box-shadow`, `transform`, `color`; never `transition: all`). Entrances under 500ms with ease-out `cubic-bezier(0.23, 1, 0.32, 1)`, transform and opacity only. Respect `prefers-reduced-motion`.
-- Focus: visible 2px ink outline on `:focus-visible`.
-- No hue gradients, no glows, no coloured shadows.
-- Ready-made implementation of tokens + components (light and dark): https://pages.lram.ch/brand.css
+Write in the first person for the portfolio. Use short sentences and a dry observation when it earns its place. Explain the task, who it helps and where the reader can verify it. Prefer “Each row shows its tenant and workspace” to a promise of effortless analysis. Keep copy factual. Label unfinished qualifications. Keep personal measurements, client data and unverified details out of public examples.
 
-## 7. Layout, spacing & mobile
+Use live text with a small cross for email. Use the supplied 1024px avatars for profile images. Choose the 1500 × 500 banner for X, 1584 × 396 for LinkedIn and 1200 × 630 for page previews. Leave the profile photo area clear. Both desktop and phone wallpapers use the night scene.
 
-Whitespace is the most important element. Centre hero content; left-align reading content within a ~920px column. Spacing scale (px): 8 / 16 / 24 / 32 / 48 / 64 / 96.
+## Files and licences
 
-**Mobile first.** Most people meet the brand on a phone. Design the 360–430px layout first, then let it open up.
-
-- One column at 360px; add columns with `min-width` queries or `repeat(auto-fit, minmax(240px, 1fr))`. No fixed widths.
-- The page never scrolls sideways. Wide tables, code and charts scroll inside their own box.
-- 16px side padding that respects the notch: `viewport-fit=cover` plus `env(safe-area-inset-*)`.
-- Touch targets 48×48px at least, 8px apart. Card padding drops to 24px; raise-2 is enough on phones, keep raise-3 for the hero mark. Nothing only on hover; tooltips also open on tap.
-- Type: body 16px, nothing under 12px, h1 32–40px on phones. Form fields 16px.
-- Never block zoom (`user-scalable=no`, `maximum-scale=1`).
-- Full-height heroes use `100svh`, not `100vh`.
-- One `theme-color` per colour scheme, matching the page ground.
-- Test on a real phone; desktop emulation hides sticky hover, input zoom and safe areas.
-
-## 8. Email
-
-- Signature: small mark, hairline divider, name and role in Schibsted Grotesk, contact lines below.
-- Template: white or cream ground, wordmark, one ink button, thin footer rule. Text-first. Email stays flat: mail clients drop shadows.
-
-## 9. Social media
-
-- Avatar: the clay mark on an ivory disc, or an "LR" monogram in Cormorant. (Files in `assets/` are still the flat v2 set.)
-- Banner: wordmark + tagline centred on cream. Sizes supplied: 1500×500 (X), 1584×396 (LinkedIn).
-- Posts: cream ground, lots of air, Schibsted Grotesk medium headline, small mark top-left.
-
-## 10. Voice & tone
-
-Calm, precise, expert. Do: lead with what changed and what it means; plain verbs (block, review, restore); be specific; keep it short. Don't: sell with fear, hide behind jargon, over-promise ("100% secure"), shout in caps.
-
-## 11. Licensing & credits
-
-Both typefaces are licensed under the **SIL Open Font License 1.1** — free for personal and commercial use, including embedding and modification.
-
-- **Cormorant Garamond** — © 2015 The Cormorant Project Authors (Christian Thalmann / Catharsis Fonts). License: `fonts/OFL-CormorantGaramond.txt`.
-- **Schibsted Grotesk** — © 2023 The Schibsted-Grotesk Project Authors. License: `fonts/OFL-SchibstedGrotesk.txt`.
-
-**When to ship the OFL file:** only when you redistribute the font *files* themselves — self-hosting webfonts or bundling them into an app. Keep the matching `OFL-*.txt` beside the fonts, and never rename a modified font to "Cormorant" or "Schibsted Grotesk".
-
-**When you don't need it:** Google Fonts CDN usage, and any document or export made with the fonts (PDF, PNG, SVG, the printed card). No attribution is required for normal use.
-
-Colours (hex/RGB/CMYK), the layout, the wordmark, the cross mark, and the code are original to this brand and free to use and modify. "Pantone 485" is named only as a colour reference; the working values here are independent of Pantone's proprietary system.
+Load [fonts](fonts/fonts.css), [tokens](tokens/tokens.css) and [base styles](base.css) in order. Keep the [OFL notices](fonts/README.md) with all distributed font files. The illustrations and icons are original SVG artwork for this identity. The portfolio uses the original employer logos only beside the respective roles.

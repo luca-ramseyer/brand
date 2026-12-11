@@ -40,10 +40,11 @@ Draw flat, overlapping SVG shapes. Use a distant skyline, a middle layer with on
 | Time | Scene | Palette |
 | --- | --- | --- |
 | Dawn | [Alpine lake](assets/alps.svg) | Sun #FFC487, ice #99B6CB, rock #425F78, water #52AEAF, pine #163F45, train #D32933 |
-| Sunset | [Aare](assets/aare.svg) | Sun #FFB779, houses #FFF1D3, roofs #AD5543, water #46A9A6, pine #205764 |
-| Night | Both scenes | Moon #FFF2CB, rock #283C58, lake #275775, pine #0D2632, windows #FFCB7C, train #EE5553 |
+| Sunset | [Aare in Münsingen](assets/aare-muensingen.svg) | Sun #FFB779, water #46A9A6, trees #205764, swim cap #D32933 |
+| Sunset | [Aare in Bern](assets/aare.svg) | Sun #FFB779, houses #FFF1D3, roofs #AD5543, water #46A9A6, pine #205764 |
+| Night | All three scenes | Moon #FFF2CB, rock #283C58, lake #275775, pine #0D2632, windows #FFCB7C, train #EE5553 |
 
-These are illustration fills. Use the interface palette for legible text. Keep the same contours at night and switch the moon, windows and reflections through the SVG media query. The scenes are illustrations, not geographic records.
+Use the wooded river with swimmers for the childhood story in Münsingen. Use the rooftops and bridge for Bern. Both views are stylised. Keep these colours inside the drawings and use the interface palette for text. Preserve the contours at night and switch the moon, windows and reflections through the SVG media query.
 
 - [Project illustrations](assets/projects.svg) use a diagram for the query and smaller silhouettes for tools and interests. Pair the [printer](assets/workshop.svg) and [sheet music](assets/piano.svg) with live text. The playable octave uses ivory #FFFAF0, ebony #173645, glacier lettering #425F78 and a gold #FFC487 press state. Keep sound off until a user plays a key.
 - [Line icons](assets/icons.svg) use a 24 × 24 viewBox with 1.75-unit strokes, round ends and round joins. Display at 20px using currentColor and leave 8px to the label. Use the icon class from base.css. Hide redundant art with an empty alt or aria-hidden. Label icon-only actions and describe diagrams in nearby text.

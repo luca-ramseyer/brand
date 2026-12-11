@@ -16,6 +16,7 @@
 - [Monogram](assets/monogram.svg)
 - [Small cross](assets/favicon.svg)
 - [Alpine lake](assets/alps.svg)
+- [Swimming in the Aare at Münsingen](assets/aare-muensingen.svg)
 - [Bern and the Aare](assets/aare.svg)
 - [Line icons](assets/icons.svg)
 - [Project diagrams and illustrations](assets/projects.svg)
